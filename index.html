@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGravity | Learn Without Limits</title>
+    <meta name="description"
+        content="EduGravity by Jamshaid Aslam - Professional online learning platform for Physics, Coding, Mathematics and more.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo" onclick="showView('home-view')"
+                style="cursor: pointer; display: flex; align-items: center; gap: 12px;">
+                <img src="assets/logo.png" alt="EduGravity Logo"
+                    style="height: 48px; width: 48px; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div>
+                    <div style="font-size: 1.4rem; font-weight: 800; line-height: 1;">EduGravity</div>
+                    <div style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted);">by Jamshaid Aslam</div>
+                </div>
+            </div>
+
+            <nav style="display: flex; gap: 2rem; align-items: center;">
+                <div id="nav-links" style="display: flex; gap: 1.5rem;">
+                    <span class="nav-link" onclick="showView('home-view')">Home</span>
+                    <span class="nav-link" onclick="scrollToSection('about')">About</span>
+                    <span class="nav-link" onclick="scrollToSection('courses')">Courses</span>
+                </div>
+
+                <div class="theme-toggle" id="theme-toggle"
+                    style="cursor: pointer; padding: 10px; border-radius: 12px; background: var(--border);">
+                    <i data-lucide="sun" id="theme-icon" style="width: 20px; height: 20px;"></i>
+                </div>
+
+                <div id="auth-nav" style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="showView('login-view')">Login</button>
+                    <button class="btn btn-primary" onclick="showView('register-view')">Register</button>
+                </div>
+
+                <div id="user-nav" style="display: none; align-items: center; gap: 1rem;">
+                    <div style="text-align: right;">
+                        <div id="user-name-display" style="font-weight: 700; font-size: 0.9rem;"></div>
+                        <div id="user-role-display" class="badge" style="font-size: 0.65rem;"></div>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()" style="padding: 0.5rem 1rem;">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home View -->
+        <section id="home-view" class="view active" style="padding: 0;">
+            <!-- Hero Section -->
+            <div class="hero"
+                style="background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.08), transparent); padding: 160px 0 100px;">
+                <div class="container"
+                    style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center;">
+                    <div class="animate-up">
+                        <div
+                            style="display: inline-block; padding: 6px 16px; background: rgba(79, 70, 229, 0.1); color: var(--primary); border-radius: 99px; font-weight: 700; font-size: 0.85rem; margin-bottom: 1.5rem;">
+                            NEW: AI-POWERED CODING PATHWAY
+                        </div>
+                        <h1 style="font-size: 4.5rem; margin-bottom: 1.5rem;">Learn Without <span
+                                style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Limits</span>.
+                        </h1>
+                        <p style="font-size: 1.25rem; margin-bottom: 2.5rem; max-width: 540px;">
+                            The official online learning platform powered by Jamshaid Aslam. High-quality lectures,
+                            structured notes, and certificates.
+                        </p>
+                        <div style="display: flex; gap: 1.25rem;">
+                            <button class="btn btn-primary" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;"
+                                onclick="showView('register-view')">Start Learning Today</button>
+                            <button class="btn btn-outline" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;"
+                                onclick="scrollToSection('courses')">Explore Courses</button>
+                        </div>
+                    </div>
+                    <div class="animate-up" style="animation-delay: 0.2s;">
+                        <div class="glass-card"
+                            style="padding: 10px; border-radius: 32px; overflow: hidden; transform: perspective(1000px) rotateY(-5deg);">
+                            <img src="assets/hero.png" alt="Learning Platform"
+                                style="width: 100%; border-radius: 24px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <section id="about" class="container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">About EduGravity</h2>
+                    <p style="font-size: 1.1rem;">
+                        Founded by Jamshaid Aslam, EduGravity is designed to bridge the gap between complex subjects and
+                        student understanding.
+                        We combine expert teaching methods with modern technology to provide a seamless learning
+                        experience across Physics, Coding, and beyond.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Courses Preview -->
+            <section id="courses" style="background: var(--bg-card);">
+                <div class="container">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
+                        <div>
+                            <h2 style="font-size: 2.5rem;">Explore Our Courses</h2>
+                            <p>Choose your pathway to mastery.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="showView('register-view')">View All Courses</button>
+                    </div>
+                    <div id="course-preview-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- Managed by JS -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Auth Views -->
+        <section id="login-view" class="view container"
+            style="display: none; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+            <div class="glass-card" style="padding: 3rem; width: 100%; max-width: 450px;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" class="form-control"
+                            placeholder="jamshaidaslam884@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign
+                        In</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+                    Don't have an account? <a href="#" onclick="showView('register-view')"
+                        style="color: var(--primary); font-weight: 700;">Create Account</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="register-view" class="view container"
+            style="display: none; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+            <div class="glass-card" style="padding: 3rem; width: 100%; max-width: 450px;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Join EduGravity</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" class="form-control" placeholder="Jamshaid Aslam" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="reg-email" class="form-control" placeholder="example@email.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-pass" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="reg-role" class="form-control" disabled>
+                            <option value="student" selected>Student</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create
+                        Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+                    Already have an account? <a href="#" onclick="showView('login-view')"
+                        style="color: var(--primary); font-weight: 700;">Login</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="student-view" class="view container" style="display: none; padding-top: 120px;">
+            <div style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 2.5rem;">Student Dashboard</h1>
+                    <p>Welcome back to your learning journey.</p>
+                </div>
+                <div class="glass-card" style="padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                    <i data-lucide="award" style="color: var(--primary);"></i>
+                    <div>
+                        <div style="font-weight: 800; font-size: 1.1rem;" id="total-progress-pct">45%</div>
+                        <div style="font-size: 0.75rem;">Total Goal Progress</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="student-subject-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Managed by JS -->
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-view" class="view container" style="display: none; padding-top: 120px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <div>
+                    <h1 style="font-size: 2.5rem;">Admin Control Panel</h1>
+                    <p>Manage users and platform analytics.</p>
+                </div>
+                <button class="btn btn-primary" id="export-btn">
+                    <i data-lucide="download"></i> Export Student List (XLSX)
+                </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                <div class="glass-card" style="padding: 2rem;">
+                    <div style="font-size: 0.9rem; font-weight: 600;">Total Students</div>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);" id="admin-student-count">0
+                    </div>
+                </div>
+                <div class="glass-card" style="padding: 2rem;">
+                    <div style="font-size: 0.9rem; font-weight: 600;">Course Completions</div>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--secondary);">124</div>
+                </div>
+                <div class="glass-card" style="padding: 2rem;">
+                    <div style="font-size: 0.9rem; font-weight: 600;">Active Sessions</div>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">32</div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding: 2rem; overflow-x: auto;">
+                <h3 style="margin-bottom: 1.5rem;">Registered Students</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-student-list">
+                        <!-- Managed by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Detailed Course Page -->
+        <section id="course-page" class="view container" style="display: none; padding-top: 120px;">
+            <button class="btn btn-outline" onclick="showView('student-view')" style="margin-bottom: 2rem;">
+                <i data-lucide="arrow-left"></i> Back to Dashboard
+            </button>
+            <div id="course-content-root">
+                <!-- Managed by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem;">EduGravity</div>
+                    <p style="margin-bottom: 1.5rem;">Founded by Jamshaid Aslam. We are committed to providing
+                        world-class education accessible to everyone, everywhere.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <i data-lucide="facebook" class="nav-link"></i>
+                        <i data-lucide="twitter" class="nav-link"></i>
+                        <i data-lucide="linkedin" class="nav-link"></i>
+                        <i data-lucide="instagram" class="nav-link"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Courses</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <span class="nav-link">Mathematics</span>
+                        <span class="nav-link">Physics</span>
+                        <span class="nav-link">Chemistry</span>
+                        <span class="nav-link">Biology</span>
+                        <span class="nav-link">Coding</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <span class="nav-link" onclick="showView('home-view')">Home</span>
+                        <span class="nav-link" onclick="showView('login-view')">Login</span>
+                        <span class="nav-link" onclick="showView('register-view')">Register</span>
+                        <span class="nav-link" onclick="checkAuthAndRedirect()">Dashboard</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Contact</h4>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <i data-lucide="mail" style="width: 18px;"></i>
+                            <span>jamshaidaslam884@gmail.com</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <i data-lucide="map-pin" style="width: 18px;"></i>
+                            <span>Silicon Valley, CA / Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--border); text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+                &copy; 2026 EduGravity by Jamshaid Aslam. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
